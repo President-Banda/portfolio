@@ -107,6 +107,13 @@ const experiences = [
 
 const projects = [
   {
+    name: "EasyMEAL",
+    description: "MEAL (Monitoring, Evaluation, Accountability & Learning) management platform for work — organisation-wide metrics, project activity tracking, workplan progress trends, and form management across projects.",
+    image: "/images/easymeal.png",
+    link: "https://easymeal.13.217.49.92.nip.io/",
+    year: "2026"
+  },
+  {
     name: "UNDP Innovate 265",
     description: "Android app for gathering, storing, and overseeing grassroots-level innovation data. Built backend APIs, databases, and AWS infrastructure, plus a web interface dashboard.",
     image: "/images/innovate.png",
@@ -121,11 +128,11 @@ const projects = [
     year: "2021"
   },
   {
-    name: "Community Led Monitoring System",
-    description: "Full-stack community data collection platform for Action Aid Malawi with microservices architecture, Docker, CI/CD pipelines, and AWS infrastructure.",
-    image: "/images/innovate.png",
-    link: "#",
-    year: "2025"
+    name: "SkyView Analytics",
+    description: "Corporate website for SkyView Analytics Center — enterprise cloud, AI & IT solutions company in Malawi, featuring services, credentials, client stories, and team profiles.",
+    image: "/images/skyview.png",
+    link: "https://skyviewanalytics.dev/",
+    year: "2026"
   },
   {
     name: "This Portfolio",

@@ -1,6 +1,7 @@
-﻿import React from 'react';
+import React from 'react';
 
 const education = [
+  { year: "2026", title: "AWS Certified DevOps Engineer – Professional", institution: "Amazon Web Services", detail: "Automating and operating scalable, highly available systems on AWS" },
   { year: "2026", title: "KCNA: Kubernetes and Cloud Native Associate", institution: "The Linux Foundation", detail: "Cloud-native technologies and Kubernetes ecosystem" },
   { year: "2026", title: "AWS Certified Machine Learning Engineer – Associate", institution: "Amazon Web Services", detail: "Machine learning engineering on AWS" },
   { year: "2025", title: "AWS Certified AI Practitioner", institution: "Amazon Web Services", detail: "AI/ML concepts and AWS AI services" },
@@ -28,19 +29,79 @@ const institutionBadge = (institution) => {
   return "bg-sakura text-gray-800";
 };
 
-const ItemCard = ({ item }) => (
-  <div className={`glassmorphic-container p-3 rounded-xl border transition-all duration-300 hover:border-red-700 group w-full
-    ${item.highlight ? "border-red-700 shadow-lg" : "border-sakura-light"}`}>
+const providerLabel = (institution) => {
+  if (institution.includes("Amazon"))     return "AWS";
+  if (institution.includes("Linux"))      return "LF";
+  if (institution.includes("Udacity"))    return "UD";
+  if (institution.includes("freeCode"))   return "FC";
+  if (institution.includes("HackerRank")) return "HR";
+  return "UNI";
+};
+
+// Group a year's items by institution → [institution, certs][]
+const groupByInstitution = (items) => {
+  const groups = {};
+  items.forEach(item => {
+    (groups[item.institution] = groups[item.institution] || []).push(item);
+  });
+  return Object.entries(groups);
+};
+
+const CertCard = ({ cert }) => (
+  <div className={`glassmorphic-container p-3 rounded-xl border transition-all duration-300 hover:border-red-700 w-full
+    ${cert.highlight ? "border-red-700 shadow-lg" : "border-sakura-light"}`}>
     <h3 className={`text-xs md:text-sm font-bold font-[Dosis] leading-snug mb-1
-      ${item.highlight ? "text-red-700" : "text-gray-900 dark:text-white"}`}>
-      {item.highlight && "🎓 "}{item.title}
+      ${cert.highlight ? "text-red-700" : "text-gray-900 dark:text-white"}`}>
+      {cert.highlight && "🎓 "}{cert.title}
     </h3>
-    <p className="text-xs text-gray-500 dark:text-gray-400 font-[Dosis] mb-2">{item.detail}</p>
-    <span className={`text-xs px-2 py-0.5 rounded-full font-[Dosis] font-semibold ${institutionBadge(item.institution)}`}>
-      {item.institution}
-    </span>
+    <p className="text-xs text-gray-500 dark:text-gray-400 font-[Dosis]">{cert.detail}</p>
   </div>
 );
+
+// A branch off the trunk: provider pill on a twig, certifications hanging off it like leaves
+const ProviderBranch = ({ institution, certs, side, mobile }) => {
+  const isLeft = side === "left";
+
+  const twig = mobile
+    ? "absolute left-[-28px] top-1/2 -translate-y-1/2 w-7 h-0.5 bg-sakura"
+    : isLeft
+      ? "absolute right-0 top-1/2 -translate-y-1/2 translate-x-full w-5 h-0.5 bg-sakura"
+      : "absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full w-5 h-0.5 bg-sakura";
+
+  const nodeDot = mobile
+    ? "absolute left-[-33px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-red-700 rounded-full border-2 border-white dark:border-dark-color z-10"
+    : isLeft
+      ? "absolute -right-5 top-1/2 -translate-y-1/2 translate-x-full w-2.5 h-2.5 bg-red-700 rounded-full border-2 border-white dark:border-dark-color z-10"
+      : "absolute -left-5 top-1/2 -translate-y-1/2 -translate-x-full w-2.5 h-2.5 bg-red-700 rounded-full border-2 border-white dark:border-dark-color z-10";
+
+  const leaves = mobile
+    ? "mt-2 ml-1.5 border-l-2 border-sakura pl-3 space-y-2"
+    : isLeft
+      ? "mt-2 mr-1 border-r-2 border-sakura pr-3 space-y-2"
+      : "mt-2 ml-1 border-l-2 border-sakura pl-3 space-y-2";
+
+  return (
+    <div className="relative w-full">
+      {/* Provider node on a twig from the trunk */}
+      <div className="relative">
+        <div className={twig} />
+        <div className={nodeDot} />
+        <div className={`flex ${isLeft ? "justify-end" : "justify-start"}`}>
+          <span className={`inline-block text-xs px-2.5 py-1 rounded-full font-[Dosis] font-bold ${institutionBadge(institution)}`}>
+            {providerLabel(institution)} · {institution}
+          </span>
+        </div>
+      </div>
+
+      {/* Certifications hanging off the branch like leaves */}
+      <div className={leaves}>
+        {certs.map((cert, idx) => (
+          <CertCard key={idx} cert={cert} />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 const Education = () => {
   const years = [...new Set(education.map(e => e.year))];
@@ -56,15 +117,16 @@ const Education = () => {
 
         {/* ── DESKTOP TREE (md+) ── */}
         <div className="hidden md:block relative">
-          {/* Center vertical spine */}
+          {/* Center vertical trunk */}
           <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-sakura z-0" />
 
           {years.map((year, yearIdx) => {
             const items = education.filter(e => e.year === year);
-            // Distribute items: even-index → left, odd-index → right
-            const left  = items.filter((_, i) => i % 2 === 0);
-            const right = items.filter((_, i) => i % 2 !== 0);
-            // Single item: put on alternating side based on year position
+            const groups = groupByInstitution(items);
+            // Distribute branches: even-index → left, odd-index → right
+            const left  = groups.filter((_, i) => i % 2 === 0);
+            const right = groups.filter((_, i) => i % 2 !== 0);
+            // Single branch: put on alternating side based on year position
             const singleOnRight = left.length > 0 && right.length === 0 && yearIdx % 2 !== 0;
 
             return (
@@ -77,30 +139,20 @@ const Education = () => {
                 </div>
 
                 <div className="grid grid-cols-[1fr_32px_1fr] items-start gap-0">
-                  {/* Left column */}
-                  <div className="flex flex-col items-end gap-3 pr-2">
-                    {(!singleOnRight ? left : []).map((item, idx) => (
-                      <div key={idx} className="relative w-full">
-                        <ItemCard item={item} align="right" />
-                        {/* Horizontal connector */}
-                        <div className="absolute right-0 top-5 translate-x-full w-3 h-0.5 bg-sakura" />
-                        <div className="absolute top-[18px] -right-[6px] translate-x-full w-2.5 h-2.5 bg-red-700 rounded-full border-2 border-white dark:border-dark-color z-10" />
-                      </div>
+                  {/* Left branches */}
+                  <div className="flex flex-col items-end gap-4 pr-2">
+                    {(!singleOnRight ? left : []).map(([institution, certs]) => (
+                      <ProviderBranch key={institution} institution={institution} certs={certs} side="left" />
                     ))}
                   </div>
 
-                  {/* Center spacer (the spine is absolute, this just holds width) */}
+                  {/* Center spacer (the trunk is absolute, this just holds width) */}
                   <div className="w-8" />
 
-                  {/* Right column */}
-                  <div className="flex flex-col items-start gap-3 pl-2">
-                    {(singleOnRight ? left : right).map((item, idx) => (
-                      <div key={idx} className="relative w-full">
-                        {/* Horizontal connector */}
-                        <div className="absolute left-0 top-5 -translate-x-full w-3 h-0.5 bg-sakura" />
-                        <div className="absolute top-[18px] -left-[6px] -translate-x-full w-2.5 h-2.5 bg-red-700 rounded-full border-2 border-white dark:border-dark-color z-10" />
-                        <ItemCard item={item} align="left" />
-                      </div>
+                  {/* Right branches */}
+                  <div className="flex flex-col items-start gap-4 pl-2">
+                    {(singleOnRight ? left : right).map(([institution, certs]) => (
+                      <ProviderBranch key={institution} institution={institution} certs={certs} side="right" />
                     ))}
                   </div>
                 </div>
@@ -114,6 +166,7 @@ const Education = () => {
           <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-sakura" />
           {years.map((year) => {
             const items = education.filter(e => e.year === year);
+            const groups = groupByInstitution(items);
             return (
               <div key={year} className="relative mb-2">
                 <div className="relative pl-10 mb-2">
@@ -122,9 +175,9 @@ const Education = () => {
                   </div>
                   <span className="text-red-700 font-extrabold font-[Dosis] text-base">{year}</span>
                 </div>
-                <div className="pl-10 space-y-2 mb-4">
-                  {items.map((item, idx) => (
-                    <ItemCard key={idx} item={item} />
+                <div className="pl-10 space-y-3 mb-4">
+                  {groups.map(([institution, certs]) => (
+                    <ProviderBranch key={institution} institution={institution} certs={certs} side="left" mobile />
                   ))}
                 </div>
               </div>

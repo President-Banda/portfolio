@@ -16,6 +16,16 @@ const certifications = [
     badgeImage: "https://images.credly.com/images/1a634b4e-3d6b-4a74-b118-c0dcb429e8d2/image.png",
   },
   {
+    name: "AWS Certified DevOps Engineer – Professional",
+    issuer: "Amazon Web Services",
+    issued: "June 18, 2026",
+    expires: "June 17, 2029",
+    level: "Advanced",
+    category: "aws",
+    credlyUrl: "https://www.credly.com/users/albert-banda/badges",
+    badgeImage: "https://images.credly.com/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png",
+  },
+  {
     name: "AWS Certified AI Practitioner",
     issuer: "Amazon Web Services",
     issued: "December 15, 2025",
