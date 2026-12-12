@@ -161,10 +161,7 @@ export default function ProjectsIndex({ projects, moreProjects }) {
               )}
             </div>
           </header>
-          {project.images && (
-            <ProjectGallery key={project.id} name={project.name} images={project.images} />
-          )}
-          <div className={`${galleryStyles.projectHeader} mt-4 space-y-2`}>
+          <div className={`${galleryStyles.projectHeader} space-y-2`}>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {project.description}
             </p>
@@ -178,9 +175,10 @@ export default function ProjectsIndex({ projects, moreProjects }) {
                   href={project.link}
                   target={project.link.startsWith("https://") ? "_blank" : undefined}
                   rel={project.link.startsWith("https://") ? "noopener noreferrer" : undefined}
-                  className="panel-control inline-flex min-h-9 items-center rounded-lg border border-sakura bg-sakura-light px-3 text-sm font-bold text-slate-900 hover:bg-sakura focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                  className={`${styles.projectLink} inline-flex min-h-11 items-center gap-3 px-4 font-display text-sm font-bold`}
                 >
                   {project.linkLabel ?? "View Project"}
+                  <span aria-hidden="true">↗</span>
                 </Link>
               )}
               <a href="#project-index" className="inline-flex min-h-9 items-center text-sm font-bold text-red-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-700 md:hidden dark:text-sakura">
@@ -188,6 +186,9 @@ export default function ProjectsIndex({ projects, moreProjects }) {
               </a>
             </div>
           </div>
+          {project.images && (
+            <ProjectGallery key={project.id} name={project.name} images={project.images} />
+          )}
         </article>
       </div>
     </>

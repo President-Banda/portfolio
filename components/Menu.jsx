@@ -24,7 +24,7 @@ const iconSlotClass = 'grid h-5 w-5 shrink-0 place-items-center text-base leadin
 
 const Menu = () => {
   const pathname = usePathname()
-  const compact = pathname.startsWith('/blog/posts/')
+  const compact = /^\/projects\/?$/.test(pathname) || pathname.startsWith('/blog/posts/')
 
   return (
     <>

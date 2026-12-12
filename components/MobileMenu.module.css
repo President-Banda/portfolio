@@ -23,32 +23,59 @@
 
 .page {
   position: relative;
-  transform-origin: bottom right;
+  overflow: hidden;
+  transform-origin: 98% 95%;
+  --foil: #fff5df;
+  --paper-edge: #c57391;
+}
+
+:global(.dark) .page {
+  --foil: #e5c4ef;
+  --paper-edge: #85466b;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] > .page {
-    animation: turn-page 460ms cubic-bezier(.18,.72,.25,1) both;
+    animation: turn-page 690ms cubic-bezier(.2,.68,.22,1) both;
   }
 
+  dialog[open] > .page::before,
   dialog[open] > .page::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
-    background: linear-gradient(100deg, transparent 20%, rgb(251 113 133 / 18%) 48%, transparent 75%);
-    background-size: 300% 100%;
-    animation: crease 460ms ease-out both;
+  }
+
+  dialog[open] > .page::before {
+    z-index: 1;
+    background: linear-gradient(115deg, transparent 35%, var(--paper-edge) 52%, var(--foil) 78%, var(--paper-edge));
+    transform-origin: top right;
+    clip-path: polygon(0 0,100% 0,100% 100%);
+    animation: uncurl 650ms cubic-bezier(.32,.08,.2,1) both;
+  }
+
+  dialog[open] > .page::after {
+    background: linear-gradient(103deg, transparent 32%, var(--paper-edge) 46%, var(--foil) 50%, transparent 62%);
+    animation: crease 690ms ease-out both;
   }
 }
 
 @keyframes turn-page {
-  from { transform: perspective(800px) translateY(12px) rotateY(-75deg) rotateZ(3deg); opacity: .25; }
-  to { transform: perspective(800px) translateY(0) rotateY(0) rotateZ(0); opacity: 1; }
+  from { transform: perspective(850px) translateY(18px) rotateY(-83deg) rotateX(9deg) rotateZ(4deg); opacity: .35; }
+  64% { transform: perspective(850px) translateY(1px) rotateY(-12deg) rotateZ(-1deg); opacity: 1; }
+  to { transform: perspective(850px) rotateY(0); opacity: 1; }
+}
+
+@keyframes uncurl {
+  from { transform: scale(1, .9); opacity: .9; }
+  76% { transform: scale(.18, .12); opacity: .85; }
+  to { transform: scale(0); opacity: 0; }
 }
 
 @keyframes crease {
-  from { background-position: 100% 0; opacity: 1; }
-  to { background-position: 0 0; opacity: 0; }
+  from { transform: translateX(72%); opacity: 0; }
+  30% { opacity: .45; }
+  to { transform: translateX(-80%); opacity: 0; }
 }

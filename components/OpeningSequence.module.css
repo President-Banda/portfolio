@@ -5,6 +5,15 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .opening {
     --duration: 3s;
+    --mote-glint: #ae7339;
+    --mote-lit: #b96677;
+    --mote-mid: #96576f;
+    --mote-shade: #5a485f;
+    --backdrop: radial-gradient(ellipse at 48% 61%, #e6b7c75c, transparent 34%),
+      radial-gradient(ellipse at 62% 68%, #fffaf0, #f8eee8 60%, #e5d2d3);
+    --shell: radial-gradient(ellipse at 29% 19%, #fffdf5 0%, transparent 10%),
+      radial-gradient(circle at 32% 28%, #f6d6c9, #d9abb9 24%, #a77f98 54%, #70556d 75%, #c497a5 92%);
+    --cut: linear-gradient(155deg, #432e49 12%, #983859 40%, #b94d65 66%, #51354e 90%);
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -12,6 +21,19 @@
     overflow: hidden;
     pointer-events: none;
     animation: finish var(--duration) step-end forwards;
+  }
+
+  :global(.dark) .opening {
+    --mote-glint: #ffd8c0;
+    --mote-lit: #d6a4b7;
+    --mote-mid: #a482aa;
+    --mote-shade: #785f8e;
+    --backdrop: radial-gradient(ellipse at 48% 61%, #47304566, transparent 29%),
+      radial-gradient(ellipse at 62% 68%, #282033, #15121f 60%, #080911);
+    --shell: radial-gradient(ellipse at 29% 19%, #f9dad9aa 0%, transparent 9%),
+      radial-gradient(ellipse at 69% 81%, #906a9a66, transparent 30%),
+      radial-gradient(circle at 32% 28%, #916c86 1%, #5a3c5d 21%, #302336 46%, #1b1826 67%, #61435b 88%, #c79794);
+    --cut: linear-gradient(155deg, #ed869d 12%, #fff3d4 40%, #fffaf0 66%, #eca8b9 90%);
   }
 
   :global(body:focus-within) .opening {
@@ -24,9 +46,7 @@
   .right {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(ellipse at 48% 61%, #47304566, transparent 29%),
-      radial-gradient(ellipse at 62% 68%, #282033, #15121f 60%, #080911);
+    background: var(--backdrop);
     animation: part var(--duration) cubic-bezier(.2, .75, .32, 1) both;
   }
 
@@ -74,10 +94,7 @@
     border-radius: 50%;
     /* Keep the point where the steel emerges fixed as the shell expands. */
     transform-origin: calc(50% - 15em) calc(50% - 38em);
-    background:
-      radial-gradient(ellipse at 29% 19%, #f9dad9aa 0%, transparent 9%),
-      radial-gradient(ellipse at 69% 81%, #906a9a66, transparent 30%),
-      radial-gradient(circle at 32% 28%, #916c86 1%, #5a3c5d 21%, #302336 46%, #1b1826 67%, #61435b 88%, #c79794);
+    background: var(--shell);
     box-shadow: inset 1em 1em 2em #f5c6b8aa, inset -4em -3em 9em #a87caa64, 0 0 22em #b36d9a28;
     animation: open-shell var(--duration) cubic-bezier(.43,.02,.42,1) both;
     content: "";
@@ -140,7 +157,7 @@
 
   .stroke i {
     clip-path: polygon(0 72%, 36% 55%, 95% 29.7%, 100% 28%, 69% 42.8%, 23% 63%);
-    background: linear-gradient(155deg, #ed869d 12%, #fff3d4 40%, #fffaf0 66%, #eca8b9 90%);
+    background: var(--cut);
   }
 }
 

@@ -14,7 +14,7 @@ for (let i = 0; i < count; i++) {
   const depth = Math.cos(angle) * radius
   const across = Math.sin(angle) * radius
   const light = depth * .68 - latitude * .46 - across * .32
-  const colour = light > .54 ? '#ffd8c0' : light > .12 ? '#d6a4b7' : depth > 0 ? '#a482aa' : '#785f8e'
+  const colour = light > .54 ? 'var(--mote-glint)' : light > .12 ? 'var(--mote-lit)' : depth > 0 ? 'var(--mote-mid)' : 'var(--mote-shade)'
   layers[i % layerCount].push(`${(across * 61).toFixed(1)}em ${(latitude * 61).toFixed(1)}em 0 ${depth > .3 ? '.28em' : '0'} ${colour}`)
 }
 

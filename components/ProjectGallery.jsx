@@ -29,9 +29,10 @@ export default function ProjectGallery({ name, images }) {
   const src = `/images/${image.file}`;
   const position = `${active + 1} of ${images.length}`;
 
-  function openViewer() {
+  function openViewer(index) {
+    setActive(index);
     // A wide dashboard fitted to a phone would be almost the same size as its preview.
-    setActualSize(window.matchMedia("(max-width: 600px)").matches && image.width > window.innerWidth);
+    setActualSize(window.matchMedia("(max-width: 600px)").matches && images[index].width > window.innerWidth);
     setViewerOpen(true);
     dialog.current.showModal();
   }
@@ -42,32 +43,16 @@ export default function ProjectGallery({ name, images }) {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" aria-label={`Enlarge ${name}: ${image.caption}`}
-        className={styles.featured} onClick={openViewer}>
-        <Image src={publicAsset(src)} alt="" width={image.width} height={image.height}
-          sizes="(min-width: 1600px) 1330px, (min-width: 768px) calc(100vw - 235px), 95vw"
-          className={styles.featuredImage} />
-        <span className={styles.featuredCaption}>
-          <span aria-live="polite">{image.caption} <small>· {position}</small></span>
-          <span className={styles.enlarge}>Enlarge <span aria-hidden="true">↗</span></span>
-        </span>
-      </button>
-
-      <div className={styles.strip} role="group" aria-label={`${name} screenshots`}>
+      <div className={styles.grid} role="group" aria-label={`${name} screenshots`}>
         {images.map((tile, index) => (
           <div key={tile.file} className={styles.stage} onPointerMove={reduceMotion ? undefined : trackCardPointer}>
-            <button
-              type="button"
-              aria-label={`Show ${tile.caption}`}
-              aria-pressed={active === index}
-              title={tile.caption}
-              className={`${styles.card} ${styles.thumbnail}`}
-              onClick={() => setActive(index)}
-            >
-              <span className={styles.thumbImage}>
-                <Image src={publicAsset(`/images/${tile.file}`)} alt="" fill sizes="(min-width: 1600px) 330px, (min-width: 768px) 20vw, 23vw" className="object-contain" />
+            <button type="button" aria-haspopup="dialog" aria-label={`Enlarge ${name}: ${tile.caption}`}
+              className={styles.card} onClick={() => openViewer(index)}>
+              <span className={styles.imageFrame}>
+                <Image src={publicAsset(`/images/${tile.file}`)} alt="" fill
+                  sizes="(min-width: 768px) calc((100vw - 10rem) / 2), 95vw" className="object-contain" />
               </span>
-              <span className={styles.thumbLabel}>{tile.caption}</span>
+              <span className={styles.caption}>{tile.caption}<span aria-hidden="true">↗</span></span>
             </button>
           </div>
         ))}

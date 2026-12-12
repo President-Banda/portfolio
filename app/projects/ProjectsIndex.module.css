@@ -131,3 +131,24 @@
     transform: translateY(-1px);
   }
 }
+.projectLink {
+  color: var(--paper);
+  background: var(--accent);
+  border: 2px solid var(--ink);
+  border-radius: 2px 12px 2px 6px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.projectLink span {
+  border-inline-start: 1px solid currentColor;
+  padding-inline-start: .65rem;
+  font-size: 1.15em;
+  background: repeating-linear-gradient(115deg, transparent 0 3px, currentColor 3px 4px) left center / .35rem 1em no-repeat;
+}
+
+.projectLink:active { box-shadow: 1px 1px 0 var(--ink); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projectLink { transition: transform 140ms ease-out; }
+  .projectLink:hover { transform: translate(-1px, -1px) rotate(-1deg); }
+}
