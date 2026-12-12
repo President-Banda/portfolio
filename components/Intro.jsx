@@ -92,7 +92,7 @@ export default function Intro() {
         ].map((para, i) => (
           <motion.p
             key={i}
-            className="mb-4 text-base text-gray-700 last-of-type:mb-0 md:text-lg dark:text-gray-300"
+            className="mb-4 text-base text-gray-700 last-of-type:mb-0 max-md:text-justify max-md:hyphens-auto md:text-lg dark:text-gray-300"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6 + i * 0.15, ease: 'easeOut' }}

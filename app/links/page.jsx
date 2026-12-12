@@ -140,8 +140,8 @@ export default function LinksPage() {
         <div className="flex flex-wrap items-center gap-4 sm:flex-nowrap sm:gap-6">
           <div className={`${styles.portrait} h-20 w-20 shrink-0 -rotate-3 overflow-hidden rounded-xl border-[3px] border-white bg-white sm:h-24 sm:w-24 dark:border-sakura`}>
             <Image
-              src="/images/albert_banda_image.jpg"
-              alt="Albert Banda"
+              src="/images/akatsuki-sage-avatar.png"
+              alt="Albert Banda’s Sage Mode avatar"
               width={112}
               height={112}
               className="h-full w-full object-cover"

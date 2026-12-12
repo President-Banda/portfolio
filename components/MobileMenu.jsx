@@ -136,7 +136,7 @@ export default function MobileMenu({ items, pathname }) {
                     }`}
                   >
                     <span className={iconSlot} aria-hidden="true"><Icon /></span>
-                    <span className="flex-1">{label === 'About' ? 'About Me' : label}</span>
+                    <span className="flex-1 text-start">{label === 'About' ? 'About Me' : label}</span>
                     {active.href === href && <span aria-hidden="true" className="text-xs">✓</span>}
                   </Link>
                 </li>

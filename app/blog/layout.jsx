@@ -12,7 +12,7 @@ export default function BlogLayout({ children }) {
     <div className={`${styles.shell} col-span-4 m-2 min-w-0 md:col-span-3 md:col-start-2`}>
       <header className={`${styles.masthead} mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-4 sm:px-6 ${isPost ? '' : 'sm:py-6'}`}>
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-          <Image src="/animated.png" width={52} height={52} alt="" className="size-11 shrink-0 -rotate-3 rounded-lg border-2 border-white shadow-sm sm:size-[52px]" />
+          <Image src="/images/akatsuki-sage-avatar.png" width={52} height={52} alt="" className="size-11 shrink-0 -rotate-3 rounded-lg border-2 border-white shadow-sm sm:size-[52px]" />
           <div>
             {isPost ? (
               <Link href="/blog" className="font-extrabold text-lg font-display text-[var(--ink)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">

@@ -38,8 +38,7 @@ function resetProjectSpotlight(event) {
 
 export default function ProjectsIndex({ projects, moreProjects }) {
   const [selection, setSelection] = useState(() => initialSelection(projects, moreProjects));
-  const [indexOpen, setIndexOpen] = useState(false);
-  const chooser = useRef(null);
+  const [indexOpen, setIndexOpen] = useState(true);
   const reduceMotion = useReducedMotion();
   const detail = useRef(null);
   const scrollToDetails = useRef(false);
@@ -50,7 +49,7 @@ export default function ProjectsIndex({ projects, moreProjects }) {
   useEffect(() => {
     function syncFromLocation() {
       const id = window.location.hash.slice(1);
-      setIndexOpen(id === "more-projects" || id === "project-index");
+      if (["reference-projects", "more-projects", "project-index"].includes(id)) setIndexOpen(true);
       const galleryEntry = projects.find(item => item.id === id);
       const moreEntry = moreProjects.find(item => item.id === id);
 
@@ -90,7 +89,7 @@ export default function ProjectsIndex({ projects, moreProjects }) {
     <>
       <nav id="project-index" aria-labelledby="project-index-heading" className={`${styles.index} scroll-mt-4`}>
         <div className={`${styles.masthead} flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 py-3 sm:px-4`}>
-          <button ref={chooser} type="button" aria-expanded={indexOpen} aria-controls="project-index-links" onClick={() => setIndexOpen(!indexOpen)} className="flex items-center gap-2.5 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--index-accent)]">
+          <button type="button" aria-expanded={indexOpen} aria-controls="project-index-links" onClick={() => setIndexOpen(!indexOpen)} className="flex items-center gap-2.5 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--index-accent)]">
             <span aria-hidden="true" className={`${styles.crest} grid h-9 w-9 shrink-0 place-items-center rounded-lg text-xl`}>
               <ProjectsIcon />
             </span>
@@ -126,8 +125,6 @@ export default function ProjectsIndex({ projects, moreProjects }) {
                 onClick={event => {
                   if (!isRegularClick(event)) return;
                   event.preventDefault();
-                  setIndexOpen(false);
-                  chooser.current?.focus({ preventScroll: true });
                   selectProject(group, item, window.matchMedia("(max-width: 767px)").matches);
                 }}
                 className={`${styles.entry} flex h-full min-h-[2.75rem] min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-semibold leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--index-accent)] sm:min-h-[2.5rem] sm:px-2.5`}
