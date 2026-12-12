@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
+import styles from './MobileMenu.module.css'
 import { useEffect, useId, useRef, useState } from 'react'
 
 const iconSlot = 'grid h-5 w-5 shrink-0 place-items-center text-xl leading-none'
@@ -14,7 +14,6 @@ export default function MobileMenu({ items, pathname }) {
   const pressOrigin = useRef(null)
   const backdropPressed = useRef(false)
   const menuId = useId()
-  const reducedMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
   const active = items.find(({ href }) => pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))) ?? items[0]
   const ActiveIcon = active.Icon
@@ -86,11 +85,10 @@ export default function MobileMenu({ items, pathname }) {
         onPointerUp={cancelHold}
         onPointerCancel={cancelHold}
         onPointerLeave={cancelHold}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)_+_0.75rem)] right-3 z-50 inline-flex min-h-[2.75rem] touch-manipulation select-none items-center gap-2 rounded-full border border-sakura bg-white px-3.5 text-sm font-semibold text-rose-900 shadow-lg shadow-rose-900/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 [-webkit-touch-callout:none] md:hidden dark:border-rose-800 dark:bg-dark-color dark:text-sakura"
+        className={`${styles.trigger} fixed bottom-[calc(env(safe-area-inset-bottom)_+_0.75rem)] right-3 z-50 inline-flex min-h-[2.75rem] touch-manipulation select-none items-center gap-2 border-2 border-current bg-white px-4 font-display text-sm font-semibold text-rose-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 [-webkit-touch-callout:none] md:hidden dark:bg-dark-color dark:text-sakura`}
       >
         <span className={iconSlot} aria-hidden="true"><ActiveIcon /></span>
         Menu
-        <span aria-hidden="true" className="text-xs leading-none">▴</span>
       </button>
 
       <dialog
@@ -109,15 +107,8 @@ export default function MobileMenu({ items, pathname }) {
         }}
         className="fixed inset-auto bottom-[calc(env(safe-area-inset-bottom)_+_4.5rem)] right-3 m-0 max-h-[calc(100dvh_-_5.75rem_-_env(safe-area-inset-bottom))] w-[min(17rem,calc(100vw_-_1.5rem))] overflow-y-auto overscroll-contain rounded-2xl bg-transparent p-0 text-slate-900 backdrop:bg-slate-950/20 md:hidden dark:text-white"
       >
-        <motion.div
-          initial={false}
-          animate={{
-            opacity: open ? 1 : 0,
-            scale: open ? 1 : 0.92,
-            y: open ? 0 : 8,
-          }}
-          transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 32 }}
-          className="origin-bottom-right rounded-2xl border border-sakura-light bg-white p-2 shadow-xl dark:border-rose-900 dark:bg-dark-color"
+        <div
+          className={`${styles.page} rounded-2xl border border-sakura-light bg-white p-2 shadow-xl dark:border-rose-900 dark:bg-dark-color`}
         >
           <div className="mb-1 flex items-center justify-between border-b border-sakura-light px-2 pb-1 dark:border-rose-950">
             <h2 id={`${menuId}-heading`} className="text-base font-bold font-display">Menu</h2>
@@ -152,7 +143,7 @@ export default function MobileMenu({ items, pathname }) {
               ))}
             </ul>
           </nav>
-        </motion.div>
+        </div>
       </dialog>
     </>
   )

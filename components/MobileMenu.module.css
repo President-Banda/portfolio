@@ -1,0 +1,54 @@
+.trigger {
+  border-radius: 3px 12px 3px 6px;
+  box-shadow: 2px 3px 0 currentColor;
+  background-image: radial-gradient(circle, rgb(202 65 99 / 18%) 1px, transparent 1.3px);
+  background-size: 5px 5px;
+}
+
+.trigger::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(45deg, transparent 40%, currentColor 45% 54%, #fb7185 58%);
+  border-top-right-radius: 9px;
+}
+
+.trigger:active {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 currentColor;
+}
+
+.page {
+  position: relative;
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] > .page {
+    animation: turn-page 460ms cubic-bezier(.18,.72,.25,1) both;
+  }
+
+  dialog[open] > .page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(100deg, transparent 20%, rgb(251 113 133 / 18%) 48%, transparent 75%);
+    background-size: 300% 100%;
+    animation: crease 460ms ease-out both;
+  }
+}
+
+@keyframes turn-page {
+  from { transform: perspective(800px) translateY(12px) rotateY(-75deg) rotateZ(3deg); opacity: .25; }
+  to { transform: perspective(800px) translateY(0) rotateY(0) rotateZ(0); opacity: 1; }
+}
+
+@keyframes crease {
+  from { background-position: 100% 0; opacity: 1; }
+  to { background-position: 0 0; opacity: 0; }
+}
