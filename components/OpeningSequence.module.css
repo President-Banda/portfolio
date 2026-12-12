@@ -116,7 +116,7 @@
     width: 300em;
     height: 78em;
     transform-origin: 22% 50%;
-    background: url('/images/opening-longsword.webp') center / contain no-repeat;
+    background: url('../public/images/opening-longsword.webp') center / contain no-repeat;
     animation: unsheathe var(--duration) cubic-bezier(.43,.02,.42,1) both;
   }
 

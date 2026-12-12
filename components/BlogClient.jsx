@@ -1,5 +1,6 @@
 'use client'
 
+import publicAsset from "./publicAsset";
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -28,7 +29,7 @@ function StoryLink({ post, featured = false }) {
       {featured && post.cover && (
         <span className={`${styles.cover} aspect-[16/9] rounded-xl`}>
           <Image
-            src={post.cover}
+            src={publicAsset(post.cover)}
             alt=""
             fill
             sizes="(min-width: 768px) 31vw, (min-width: 480px) 38vw, 90vw"

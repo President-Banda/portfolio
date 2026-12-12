@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Certification() {
-  redirect("/education#certifications");
+  redirect("/education/#certifications");
 }

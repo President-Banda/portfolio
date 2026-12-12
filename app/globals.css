@@ -60,7 +60,7 @@
       }
 
       .background-image-div-casual {
-        background-image: url('/images/casual_image.jpg');
+        background-image: url('../public/images/casual_image.jpg');
         background-size: cover;
         background-position: center;
       }
@@ -68,19 +68,19 @@
       
 
       .background-image-div-physical {
-        background-image: url('/images/physical_image.jpg');
+        background-image: url('../public/images/physical_image.jpg');
         background-size: cover;
         background-position: center;
       }
 
       .background-image-div-misc {
-        background-image: url('/images/misc_image.jpg');
+        background-image: url('../public/images/misc_image.jpg');
         background-size: cover;
         background-position: center;
       }
 
       .background-image-div-intellectual {
-        background-image: url('/images/intellectual_image.jpg');
+        background-image: url('../public/images/intellectual_image.jpg');
         background-size: cover;
         background-position: center;
       }

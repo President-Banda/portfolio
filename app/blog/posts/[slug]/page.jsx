@@ -1,3 +1,4 @@
+import publicAsset from "../../../../components/publicAsset";
 import { Children, isValidElement } from 'react'
 import { compiler } from 'markdown-to-jsx'
 import Link from 'next/link'
@@ -27,12 +28,18 @@ function Table({ children, ...props }) {
   )
 }
 
+function ArticleImage({ src, alt }) {
+  // Markdown images may have arbitrary dimensions.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={publicAsset(src)} alt={alt ?? ''} loading="lazy" />
+}
+
 const markdownOptions = {
   wrapper: 'div',
   overrides: {
     h1: { component: 'h2' },
     table: { component: Table },
-    img: { props: { loading: 'lazy' } },
+    img: { component: ArticleImage },
   },
 }
 

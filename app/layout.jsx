@@ -1,3 +1,4 @@
+import sword from '../public/images/opening-longsword.webp'
 import './globals.css'
 import Header from '../components/Header';
 import OpeningSequence from '../components/OpeningSequence';
@@ -14,7 +15,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/opening-longsword.webp" media="screen and (prefers-reduced-motion: no-preference)" />
+        <link rel="preload" as="image" href={sword.src} media="screen and (prefers-reduced-motion: no-preference)" />
         <script dangerouslySetInnerHTML={{ __html: `(() => {
           let dark = matchMedia('(prefers-color-scheme: dark)').matches;
           try {
@@ -31,7 +32,7 @@ export default function RootLayout({ children }) {
           <Menu className="sm:fixed" />
           {children}
         </Wrapper>
-        <Analytics />
+        {process.env.PAGES_EXPORT !== 'true' && <Analytics />}
       </body>
     </html>
   )

@@ -1,5 +1,6 @@
 'use client';
 
+import publicAsset from "./publicAsset";
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -43,7 +44,7 @@ export default function ProjectGallery({ name, images }) {
     <>
       <button type="button" aria-haspopup="dialog" aria-label={`Enlarge ${name}: ${image.caption}`}
         className={styles.featured} onClick={openViewer}>
-        <Image src={src} alt="" width={image.width} height={image.height}
+        <Image src={publicAsset(src)} alt="" width={image.width} height={image.height}
           sizes="(min-width: 1600px) 1330px, (min-width: 768px) calc(100vw - 235px), 95vw"
           className={styles.featuredImage} />
         <span className={styles.featuredCaption}>
@@ -64,7 +65,7 @@ export default function ProjectGallery({ name, images }) {
               onClick={() => setActive(index)}
             >
               <span className={styles.thumbImage}>
-                <Image src={`/images/${tile.file}`} alt="" fill sizes="(min-width: 1600px) 330px, (min-width: 768px) 20vw, 23vw" className="object-contain" />
+                <Image src={publicAsset(`/images/${tile.file}`)} alt="" fill sizes="(min-width: 1600px) 330px, (min-width: 768px) 20vw, 23vw" className="object-contain" />
               </span>
               <span className={styles.thumbLabel}>{tile.caption}</span>
             </button>
@@ -92,7 +93,7 @@ export default function ProjectGallery({ name, images }) {
           {viewerOpen && (
             <div key={image.file} className={styles.viewport} data-zoomed={actualSize} data-pan=""
               tabIndex={actualSize ? 0 : undefined} role="region" aria-label={`${image.caption}, ${actualSize ? "actual size, scroll to explore" : "fit to screen"}`}>
-              <Image src={src} alt={`${name}: ${image.caption}`} width={image.width} height={image.height} unoptimized />
+              <Image src={publicAsset(src)} alt={`${name}: ${image.caption}`} width={image.width} height={image.height} unoptimized />
             </div>
           )}
           <footer className={styles.viewerBar}>

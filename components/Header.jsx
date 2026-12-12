@@ -1,4 +1,5 @@
 'use client'
+import publicAsset from "./publicAsset";
 import { useEffect, useState } from "react"
 import { Moon } from "./_icons/moon"
 import { Sun } from "./_icons/sun"
@@ -51,7 +52,7 @@ export default function Header() {
     <header className={`${styles.banner} flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-b border-sakura px-3 py-3 sm:px-5 md:flex-nowrap md:py-3.5 dark:border-rose-950`}>
       <Link href="/" className="inline-flex min-h-[2.75rem] min-w-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
         <Image
-          src="/images/akatsuki-sage-avatar.png"
+          src={publicAsset("/images/akatsuki-sage-avatar.png")}
           alt=""
           width={56}
           height={56}

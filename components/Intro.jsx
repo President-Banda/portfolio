@@ -1,4 +1,5 @@
 'use client'
+import publicAsset from "./publicAsset";
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence, useInView } from "framer-motion"
@@ -142,7 +143,7 @@ export default function Intro() {
           <div className="bg-sakura dark:bg-rose-900/45 rounded-xl scale-90 bg-opacity-50">
             <div className="bg-sakura-light dark:bg-slate-700/80 rounded-xl -rotate-6 bg-opacity-50">
               <Image
-                src="/images/albert_gown.jpg"
+                src={publicAsset("/images/albert_gown.jpg")}
                 alt="Albert Banda"
                 width={500}
                 height={500}

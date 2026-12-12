@@ -1,5 +1,6 @@
 'use client';
 
+import publicAsset from "../../components/publicAsset";
 import Image from "next/image";
 import Link from "next/link";
 import { useInView } from "framer-motion";
@@ -104,7 +105,7 @@ function TimelineCard({ entry, flipTitle }) {
           <div aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-md p-0.5 sm:h-10 sm:w-10 ${showImage ? "bg-white dark:bg-slate-300" : "bg-rose-50 text-rose-900 dark:bg-[var(--night-wash)] dark:text-sakura"}`}>
             {showImage ? (
               <Image
-                src={entry.badgeImage}
+                src={publicAsset(entry.badgeImage)}
                 alt=""
                 width={56}
                 height={56}
