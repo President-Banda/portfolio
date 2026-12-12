@@ -2,7 +2,9 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Use the Node.js version pinned in `.nvmrc`. With nvm, run `nvm install` and `nvm use`. Then run `npm ci` to install dependencies.
+
+Start the development server with one of these commands.
 
 ```bash
 npm run dev

@@ -14,6 +14,14 @@ module.exports = {
       xl: '1440px',
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '"Segoe UI"', 'sans-serif'],
+        display: ['Dosis', '"Trebuchet MS"', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        xs: ['0.8125rem', '1.4'],
+        sm: ['0.9375rem', '1.45'],
+      },
       colors:{
         'sakura': "#FFC8D0",
         'sakura-light': "#FFE6EA",

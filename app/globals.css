@@ -1,7 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@200;300;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,10 +6,30 @@
 
 @layer base {
     html{
-        /* @apply bg-gray-600 text-white; */
-        font-family: 'Dosis','Roboto', sans-serif;
+        font-size: 17px;
         max-width: 1600px;
         margin: 0 auto;
+    }
+    html.dark {
+      color-scheme: dark;
+      --night-canvas: #14131e;
+      --night-panel: #201e2d;
+      --night-raised: #2a2638;
+      --night-line: #4e4057;
+      --night-wash: #402c41;
+      --night-accent: #ffb1c9;
+      --night-ink: #f7eef5;
+      background: var(--night-canvas);
+    }
+    .dark body {
+      color: var(--night-ink);
+      background: radial-gradient(ellipse 85% 28rem at 80% 0, #2c2032, transparent), var(--night-canvas);
+      min-height: 100vh;
+    }
+    .dark ::selection { background: #69415a; color: #fff; }
+    .dark :focus-visible { outline-color: var(--night-accent); }
+    body {
+      @apply font-sans text-base antialiased;
     }
     .intro-button{
         @apply transition text-xl bg-sakura-light h-10 shadow-inner shadow-sakura 
@@ -42,17 +59,6 @@
         }
       }
 
-      .progress-bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: #b91c1c;
-        transform-origin: 0%;
-        z-index: 9999;
-      }
-
       .background-image-div-casual {
         background-image: url('/images/casual_image.jpg');
         background-size: cover;
@@ -78,4 +84,53 @@
         background-size: cover;
         background-position: center;
       }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-portrait {
+      animation: portrait-float 5s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .about-portrait[data-visible="true"] { animation-play-state: running; }
+  }
+
+  @keyframes portrait-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .dark .portfolio-panel {
+    background: linear-gradient(135deg, #252130, var(--night-panel) 60%);
+    border-color: var(--night-line);
+    box-shadow: 0 5px 18px rgb(9 7 16 / 18%);
+  }
+
+  .dark .glassmorphic-container {
+    background: var(--night-raised);
+    backdrop-filter: none;
+    box-shadow: 0 4px 14px rgb(9 7 16 / 26%);
+  }
+
+  .dark .tech-pill,
+  .dark .panel-control {
+    color: #f8d8e5;
+    background-color: var(--night-wash);
+    border-color: #705268;
+  }
+
+  .dark .panel-control:hover,
+  .dark .panel-control:focus-visible {
+    color: #fff2f7;
+    background-color: #53374f;
+  }
+
+  .dark .panel-control[aria-pressed="true"] {
+    color: #381b2c;
+    background-color: var(--night-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse { animation: none; }
 }

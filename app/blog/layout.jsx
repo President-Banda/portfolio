@@ -1,55 +1,46 @@
 'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import styles from './Blog.module.css'
 
-const BlogLayout = ({ children }) => {
-  const pathname = usePathname()
-  const isBlogPost = pathname.startsWith('/blog/posts/')
+export default function BlogLayout({ children }) {
+  const isPost = usePathname().startsWith('/blog/posts/')
 
   return (
-    <div className={isBlogPost ? 'col-span-4 md:col-start-2' : 'col-span-4 md:col-start-2 md:col-span-3'}>
-      {/* Blog header */}
-      <header className="flex items-center gap-4 bg-gradient-to-r from-sakura to-sakura-light dark:from-dark-color dark:to-dark-color
-                         border border-sakura-light rounded-2xl px-5 py-4 mb-4 shadow-sm">
-        <Link href="/blog" className="flex-shrink-0">
-          <Image src="/animated.png" width={48} height={48} alt="blog logo"
-            className="rounded-xl hover:scale-110 transition-transform duration-200" />
-        </Link>
-        <div className="flex-1 min-w-0">
-          <Link href="/blog">
-            <h1 className="text-lg font-extrabold font-[Dosis] text-gray-900 dark:text-white hover:text-red-700 transition-colors">
-              Albert&apos;s Blog
-            </h1>
-          </Link>
-          <p className="text-xs font-[Dosis] text-gray-600 dark:text-gray-400">
-            Cloud, infrastructure, and lessons from the terminal
-          </p>
+    <div className={`${styles.shell} col-span-4 m-2 min-w-0 md:col-span-3 md:col-start-2`}>
+      <header className={`${styles.masthead} mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-4 sm:px-6 ${isPost ? '' : 'sm:py-6'}`}>
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <Image src="/animated.png" width={52} height={52} alt="" className="size-11 shrink-0 -rotate-3 rounded-lg border-2 border-white shadow-sm sm:size-[52px]" />
+          <div>
+            {isPost ? (
+              <Link href="/blog" className="font-extrabold text-lg font-display text-[var(--ink)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
+                Albert&apos;s Blog
+              </Link>
+            ) : (
+              <h1 className="text-2xl font-extrabold leading-tight font-display sm:text-4xl">
+                Albert&apos;s <span className="text-[var(--accent)]">Blog</span>
+              </h1>
+            )}
+            <p className="mt-0.5 text-sm text-[var(--muted)]">Cloud, infrastructure, and lessons from the terminal</p>
+          </div>
         </div>
-        <Link href="/blog"
-          className="hidden md:flex items-center gap-1 text-xs font-[Dosis] font-semibold text-red-700
-                     hover:underline flex-shrink-0">
-          ← All Posts
-        </Link>
+        {isPost && (
+          <Link href="/blog" className="inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--panel)] px-3 text-sm font-bold text-[var(--accent)] hover:bg-[var(--wash)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
+            <span aria-hidden="true">←</span> All articles
+          </Link>
+        )}
       </header>
 
-      {/* Page content */}
-      <div className="min-h-0">
-        {children}
-      </div>
+      {children}
 
-      {/* Footer */}
-      <footer className="mt-8 pt-4 border-t border-sakura-light text-center">
-        <p className="text-xs font-[Dosis] text-gray-400 dark:text-gray-500">
-          Written by{' '}
-          <Link href="/" className="text-red-700 font-semibold hover:underline">
-            Albert Banda
-          </Link>
-          {' '}· AWS Champion Instructor · Lilongwe, Malawi
-        </p>
+      <footer className="mt-7 border-t border-[var(--line)] pb-4 pt-3 text-center text-xs text-[var(--muted)]">
+        Written by{' '}
+        <Link href="/" className="font-bold text-[var(--accent)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
+          Albert Banda
+        </Link>
       </footer>
     </div>
   )
 }
-
-export default BlogLayout

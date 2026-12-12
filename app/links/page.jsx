@@ -1,275 +1,197 @@
-﻿'use client'
-import Link from 'next/link'
+'use client'
+
 import Image from 'next/image'
-import { motion, useAnimationControls } from 'framer-motion'
-import { useState } from 'react'
+import Link from 'next/link'
+import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { Linkedin } from '../../components/_icons/linkedin'
 import { Githubk } from '../../components/_icons/github'
 import { Twitter } from '../../components/_icons/twitter'
 import { Mail } from '../../components/_icons/mail'
 import { Tinder } from '../../components/_icons/tinder'
+import styles from './Links.module.css'
 
 const socials = [
   {
-    name: "LinkedIn",
-    handle: "albertbanda-tech",
-    url: "http://www.linkedin.com/in/albertbanda-tech",
-    description: "Professional profile — work history, certifications, and recommendations.",
+    name: 'LinkedIn',
+    handle: 'albertbanda-tech',
+    url: 'https://www.linkedin.com/in/albertbanda-tech',
+    description: 'Work history, credentials, and recommendations.',
     icon: <Linkedin />,
-    color: "from-blue-500 to-blue-700",
-    hoverBorder: "hover:border-blue-400",
-    badge: "Professional",
+    color: 'from-blue-600 to-indigo-700',
   },
   {
-    name: "GitHub",
-    handle: "President-Banda",
-    url: "https://github.com/President-Banda",
-    description: "Code repositories — projects, experiments, and open-source contributions.",
+    name: 'GitHub',
+    handle: 'President-Banda',
+    url: 'https://github.com/President-Banda',
+    description: 'Code, experiments, and the occasional side quest.',
     icon: <Githubk />,
-    color: "from-gray-700 to-gray-900",
-    hoverBorder: "hover:border-gray-500",
-    badge: "Code",
+    color: 'from-slate-700 to-slate-950',
   },
   {
-    name: "Twitter / X",
-    handle: "@president_banda",
-    url: "https://twitter.com/president_banda",
-    description: "Tech opinions, cloud snippets, and the occasional hot take.",
+    name: 'Twitter / X',
+    handle: '@president_banda',
+    url: 'https://twitter.com/president_banda',
+    description: 'Cloud snippets, tech opinions, and the occasional hot take.',
     icon: <Twitter />,
-    color: "from-sky-400 to-sky-600",
-    hoverBorder: "hover:border-sky-400",
-    badge: "Social",
+    color: 'from-sky-600 to-blue-700',
   },
   {
-    name: "Email",
-    handle: "woof-prevail-grub@duck.com",
-    url: "mailto:woof-prevail-grub@duck.com",
-    description: "Best for project enquiries, collaborations, and consulting opportunities.",
+    name: 'Email',
+    handle: 'woof-prevail-grub@duck.com',
+    url: 'mailto:woof-prevail-grub@duck.com',
+    description: 'Project enquiries, collaborations, and consulting.',
     icon: <Mail />,
-    color: "from-red-500 to-rose-600",
-    hoverBorder: "hover:border-red-400",
-    badge: "Contact",
+    color: 'from-rose-600 to-red-700',
   },
   {
-    name: "Credly",
-    handle: "albert-banda",
-    url: "https://www.credly.com/users/albert-banda/badges",
-    description: "All 14+ verified digital badges — AWS, Kubernetes, and more.",
+    name: 'Credly',
+    handle: 'albert-banda',
+    url: 'https://www.credly.com/users/albert-banda/badges',
+    description: 'Verified digital badges for AWS, Kubernetes, and more.',
     icon: <span className="text-xl">🏅</span>,
-    color: "from-amber-400 to-orange-500",
-    hoverBorder: "hover:border-amber-400",
-    badge: "Certifications",
+    color: 'from-amber-600 to-orange-800',
   },
 ]
 
-const TinderButton = () => {
-  const controls   = useAnimationControls()
-  const [swiped, setSwiped] = useState(false)
-  const [msg, setMsg]       = useState('')
+const tinder = {
+  name: 'Tinder',
+  handle: 'The joke route',
+  icon: <Tinder />,
+  color: 'from-pink-600 to-rose-700',
+}
 
-  const messages = [
-    "Error 404: Match not found 💔",
-    "Swiped right on too many AWS services 😅",
-    "Currently in a committed relationship with Linux 🐧",
-    "My type: someone who knows what a VPC is 😏",
-    "Loading match... please wait ∞",
-  ]
+const matchMessages = [
+  'Error 404: Match not found 💔',
+  'Swiped right on too many AWS services 😅',
+  'Currently in a committed relationship with Linux 🐧',
+  'My type: someone who knows what a VPC is 😏',
+  'Loading match... please wait ∞',
+]
 
-  const handleClick = async () => {
-    if (swiped) return
-    setSwiped(true)
-    setMsg(messages[Math.floor(Math.random() * messages.length)])
+const panelClass = `${styles.panel} group block w-full rounded-2xl border border-rose-200 bg-white p-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 sm:p-4 dark:border-[var(--night-line)] dark:bg-[var(--night-panel)] dark:focus-visible:outline-sakura`
 
-    // Dramatic swipe-right animation
-    await controls.start({
-      x: [0, -15, 20, -20, 25, -10, 0],
-      rotate: [0, -10, 12, -12, 14, -6, 0],
-      scale: [1, 1.05, 1.08, 1.05, 1.1, 1.03, 1],
-      transition: { duration: 0.7, ease: 'easeInOut' },
-    })
+function PanelContent({ item, description, action, wobble = false }) {
+  return (
+    <span className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3">
+      <motion.span
+        aria-hidden="true"
+        className={`${styles.iconFrame} grid h-10 w-10 place-items-center self-start rounded-lg border border-white/40 bg-gradient-to-br ${item.color} text-lg text-white sm:h-11 sm:w-11`}
+        animate={wobble ? { x: [0, -5, 8, -4, 0], rotate: [0, -9, 11, -6, 0] } : { x: 0, rotate: 0 }}
+        transition={{ duration: 0.7 }}
+      >
+        {item.icon}
+      </motion.span>
+      <span className="min-w-0">
+        <span className="block text-base font-extrabold leading-tight text-slate-900 font-display sm:text-lg dark:text-white">
+          {item.name}
+        </span>
+        <span className="block break-all text-xs font-bold text-rose-800 dark:text-sakura">
+          {item.handle}
+        </span>
+        <span className={`${styles.bubble} mt-2 block rounded-lg border border-rose-100 bg-rose-50 px-2.5 py-1.5 text-sm leading-snug text-slate-700 dark:border-[var(--night-line)] dark:bg-[var(--night-raised)] dark:text-slate-100`}>
+          {description}
+        </span>
+      </span>
+      <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-sakura-light bg-white text-base leading-none text-red-700 group-hover:bg-sakura-light dark:border-rose-900 dark:bg-slate-900 dark:text-sakura dark:group-hover:bg-rose-950">
+        {action}
+      </span>
+    </span>
+  )
+}
 
-    setTimeout(() => { setSwiped(false); setMsg('') }, 3500)
-  }
+function TinderPanel() {
+  const reduceMotion = useReducedMotion()
+  const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    if (!message) return
+    const timeout = window.setTimeout(() => setMessage(''), 4200)
+    return () => window.clearTimeout(timeout)
+  }, [message])
 
   return (
-    <div className="glassmorphic-container rounded-2xl border border-sakura-light overflow-hidden">
-      <div className="flex items-stretch">
-        {/* Pink/red stripe */}
-        <div className="bg-gradient-to-b from-pink-500 to-red-600 w-1.5 flex-shrink-0 rounded-l-2xl" />
-
-        <div className="flex items-center gap-4 p-4 flex-1">
-          {/* Icon */}
-          <motion.div
-            animate={controls}
-            onClick={handleClick}
-            className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-red-600 flex items-center justify-center
-                       flex-shrink-0 shadow-md cursor-pointer select-none"
-          >
-            <Tinder />
-          </motion.div>
-
-          {/* Text + message */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-bold font-[Dosis] text-gray-900 dark:text-white text-sm md:text-base">
-                Tinder
-              </span>
-              <span className="text-xs bg-pink-100 text-pink-700 font-[Dosis] px-2 py-0.5 rounded-full">
-                😂 Joke
-              </span>
-            </div>
-
-            {swiped ? (
-              <motion.p
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-xs font-[Dosis] text-pink-600 font-semibold mt-0.5"
-              >
-                {msg}
-              </motion.p>
-            ) : (
-              <p className="text-xs text-gray-500 dark:text-gray-400 font-[Dosis] mt-0.5">
-                Click the icon. Go on. I dare you.
-              </p>
-            )}
-          </div>
-
-          {/* Animated heart */}
-          <motion.span
-            animate={{ scale: [1, 1.3, 1], rotate: [0, -10, 10, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.5 }}
-            className="text-xl flex-shrink-0 cursor-pointer select-none"
-            onClick={handleClick}
-          >
-            🔥
-          </motion.span>
-        </div>
-      </div>
+    <div className="min-w-0">
+      <button
+        type="button"
+        aria-label="Tinder joke. Swipe right"
+        aria-disabled={Boolean(message)}
+        onClick={() => {
+          if (!message) setMessage(matchMessages[Math.floor(Math.random() * matchMessages.length)])
+        }}
+        className={`${panelClass} h-full`}
+      >
+        <PanelContent
+          item={tinder}
+          description={message || 'Go on. Swipe right. I dare you.'}
+          action="♥"
+          wobble={Boolean(message) && !reduceMotion}
+        />
+      </button>
+      <span className="sr-only" role="status">{message}</span>
     </div>
   )
 }
 
-const LinkComponent = () => {
+export default function LinksPage() {
   return (
-    <>
-      {/* ── Profile card ── */}
-      <div className="col-span-4 md:col-start-2 md:col-span-3 m-2 border border-solid border-sakura-light rounded-2xl p-5 glassmorphic-container">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-5">
-          <div className="relative flex-shrink-0">
-            <div className="w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden border-4 border-sakura shadow-lg">
-              <Image
-                src="/images/albert_banda_image.jpg"
-                alt="Albert Banda"
-                width={112}
-                height={112}
-                className="object-cover w-full h-full"
-              />
-            </div>
-            <div className="absolute -bottom-2 -right-2 bg-red-700 text-white text-xs font-[Dosis] font-bold px-2 py-0.5 rounded-full shadow">
-              AAI ✓
-            </div>
+    <div className="col-span-4 m-2 min-w-0 space-y-5 md:col-span-3 md:col-start-2">
+      <section aria-labelledby="links-profile-heading" className={`${styles.identity} rounded-2xl border border-sakura px-4 py-5 sm:px-6 dark:border-rose-900`}>
+        <div className="flex flex-wrap items-center gap-4 sm:flex-nowrap sm:gap-6">
+          <div className={`${styles.portrait} h-20 w-20 shrink-0 -rotate-3 overflow-hidden rounded-xl border-[3px] border-white bg-white sm:h-24 sm:w-24 dark:border-sakura`}>
+            <Image
+              src="/images/albert_banda_image.jpg"
+              alt="Albert Banda"
+              width={112}
+              height={112}
+              className="h-full w-full object-cover"
+            />
           </div>
-          <div className="flex-1 text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-extrabold font-[Dosis] text-gray-900 dark:text-white">
-              Albert Banda
+          <div className="min-w-0">
+            <h1 id="links-profile-heading" className="text-2xl font-extrabold leading-tight text-slate-900 font-display sm:text-3xl dark:text-white">
+              Albert <span className="text-red-700 dark:text-sakura">Banda</span>
             </h1>
-            <p className="text-sm text-red-700 font-[Dosis] font-semibold mt-0.5">
+            <p className="mt-1 text-sm font-bold text-rose-900 sm:text-base dark:text-sakura">
               System Admin · Backend Engineer · AWS Champion Instructor
             </p>
-            <p className="text-sm text-gray-600 dark:text-gray-300 font-[Dosis] mt-2 leading-relaxed">
-              Based in Lilongwe, Malawi 🇲🇼 — building cloud infrastructure, backend systems,
-              and training programmes that create real impact across Africa and beyond.
+            <p className="mt-1.5 text-sm text-slate-700 dark:text-slate-200">
+              I build systems in Lilongwe, Malawi, and teach cloud skills around the world.
             </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-3">
-              {["AWS Champion AAI", "14+ Certifications", "KCNA", "BSc IT"].map((badge, i) => (
-                <span key={i} className="text-xs bg-sakura text-gray-800 font-[Dosis] font-semibold px-2.5 py-1 rounded-full">
-                  {badge}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* ── Social links ── */}
-      <div className="col-span-4 md:col-start-2 md:col-span-3 m-2">
-        <div className="mb-4">
-          <span className="font-extrabold text-2xl font-[Dosis]">
-            Connect <span className="text-red-700">With Me</span>
-          </span>
-          <hr className="border-t-4 border-red-700 mt-1 w-10" />
-        </div>
+      <section aria-labelledby="social-links-heading">
+        <h2 id="social-links-heading" className="mb-1 text-2xl font-extrabold text-slate-900 font-display dark:text-white">
+          Connect <span className="text-red-700 dark:text-sakura">With Me</span>
+        </h2>
+        <hr className="mb-3 w-10 border-t-4 border-red-700 dark:border-sakura" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {socials.map((social, idx) => (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:gap-4">
+          {socials.map(social => (
             <Link
-              key={idx}
+              key={social.name}
               href={social.url}
-              target={social.url.startsWith('mailto') ? undefined : '_blank'}
-              className={`group block glassmorphic-container rounded-2xl border border-sakura-light
-                         ${social.hoverBorder} transition-all duration-300 overflow-hidden hover:shadow-xl`}
+              target={social.url.startsWith('mailto:') ? undefined : '_blank'}
+              rel={social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              className={panelClass}
             >
-              <div className="flex items-stretch">
-                <div className={`bg-gradient-to-b ${social.color} w-1.5 flex-shrink-0 rounded-l-2xl`} />
-                <div className="flex items-center gap-4 p-4 flex-1">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${social.color} flex items-center justify-center
-                                   flex-shrink-0 shadow-md text-white group-hover:scale-110 transition-transform duration-200`}>
-                    {social.icon}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold font-[Dosis] text-gray-900 dark:text-white text-sm md:text-base">
-                        {social.name}
-                      </span>
-                      <span className="text-xs bg-sakura-light text-gray-700 font-[Dosis] px-2 py-0.5 rounded-full">
-                        {social.badge}
-                      </span>
-                    </div>
-                    <p className="text-xs text-red-700 font-[Dosis] font-semibold">{social.handle}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 font-[Dosis] mt-0.5 leading-snug">
-                      {social.description}
-                    </p>
-                  </div>
-                  <svg className="w-5 h-5 text-gray-400 group-hover:text-red-700 group-hover:translate-x-1
-                                  transition-all duration-200 flex-shrink-0"
-                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </div>
+              <PanelContent item={social} description={social.description} action="↗" />
             </Link>
           ))}
-
-          {/* ── Tinder (joke) ── */}
-          <TinderButton />
+          <TinderPanel />
         </div>
-      </div>
+      </section>
 
-      {/* ── About blurb ── */}
-      <div className="col-span-4 md:col-start-2 md:col-span-3 m-2 border border-solid border-sakura-light rounded-2xl p-5">
-        <span className="font-extrabold text-xl font-[Dosis] block mb-3">
-          A little <span className="text-red-700">about me</span>
-        </span>
-        <div className="space-y-3 text-sm font-[Dosis] text-gray-700 dark:text-gray-300 leading-relaxed">
-          <p>
-            Linux System Administrator by heart, web developer by skill, cloud specialist by passion,
-            and teacher by blood — both my parents are educators. I just chose a slightly different classroom.
-          </p>
-          <p>
-            I love technology across a wide spectrum:{' '}
-            <span className="font-bold text-gray-900 dark:text-white">
-              Linux, AWS, Docker, Kubernetes, PHP, Laravel, Next.js, Python, Bash, Android, IoT, AI/ML.
-            </span>{' '}
-            Still learning. Still finding new corners to explore.
-          </p>
-          <p>
-            Want to work together, discuss cloud architecture, commission a training programme,
-            or just talk tech? Any of the links above will get to me.
-          </p>
-        </div>
-      </div>
-    </>
+      <section aria-labelledby="links-about-heading" className="rounded-2xl border border-sakura-light bg-sakura-light/30 p-4 dark:border-[var(--night-line)] dark:bg-[var(--night-panel)]">
+        <h2 id="links-about-heading" className="text-lg font-extrabold font-display">
+          A little <span className="text-red-700 dark:text-sakura">about me</span>
+        </h2>
+        <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+          I grew up around teachers and ended up in an AWS classroom. If you want to talk cloud architecture,
+          set up training, or share a Linux rabbit hole, my inbox is open.
+        </p>
+      </section>
+    </div>
   )
 }
-
-export default LinkComponent

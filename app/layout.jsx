@@ -1,6 +1,6 @@
 import './globals.css'
 import Header from '../components/Header';
-import Intro from '../components/Intro';
+import OpeningSequence from '../components/OpeningSequence';
 import Wrapper from '../components/Wrapper';
 import Menu from '../components/Menu';
 import { Analytics } from '@vercel/analytics/react';
@@ -13,7 +13,19 @@ import { Analytics } from '@vercel/analytics/react';
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className='dark:bg-dark-color dark:text-white'>
+      <head>
+        <link rel="preload" as="image" href="/images/opening-longsword.webp" media="screen and (prefers-reduced-motion: no-preference)" />
+        <script dangerouslySetInnerHTML={{ __html: `(() => {
+          let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+          try {
+            const saved = localStorage.getItem('darkMode');
+            if (saved !== null) dark = saved === 'true';
+          } catch {}
+          document.documentElement.classList.toggle('dark', dark);
+        })()` }} />
+      </head>
+      <body>
+        <OpeningSequence />
         <Header />
         <Wrapper>
           <Menu className="sm:fixed" />

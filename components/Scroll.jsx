@@ -1,41 +1,28 @@
 'use client';
-import { motion, useScroll } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const Scroll = () => {
   const { scrollYProgress } = useScroll();
-  const [pct, setPct] = useState(0);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const unsub = scrollYProgress.on("change", v => {
-      const rounded = Math.round(v * 100);
-      setPct(rounded);
-      setVisible(rounded > 2 && rounded < 100);
-    });
-    return unsub;
-  }, [scrollYProgress]);
+  const percentage = useTransform(scrollYProgress, value => `${Math.round(value * 100)}%`);
+  const opacity = useTransform(scrollYProgress, value => value > 0.02 && value < 0.995 ? 1 : 0);
 
   return (
     <>
-      {/* Top progress bar */}
       <motion.div
-        className="progress-bar"
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-1 origin-left bg-red-700"
         style={{ scaleX: scrollYProgress }}
       />
 
-      {/* Floating percentage badge */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.8 }}
-        transition={{ duration: 0.2 }}
-        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-red-700 text-white
-                   flex items-center justify-center shadow-lg font-[Dosis] font-bold text-xs
+      <motion.span
+        style={{ opacity }}
+        className="fixed bottom-[calc(5rem_+_env(safe-area-inset-bottom))] right-3 z-40 w-12 h-12 rounded-full bg-red-700 text-white md:bottom-6 md:right-6
+                   flex items-center justify-center shadow-lg font-bold text-xs
                    select-none pointer-events-none"
         aria-hidden="true"
       >
-        {pct}%
-      </motion.div>
+        {percentage}
+      </motion.span>
     </>
   );
 };

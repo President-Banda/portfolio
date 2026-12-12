@@ -1,15 +1,16 @@
 ---
 title: "AI / Machine Learning Services in AWS Part Two"
-subtitle: "Amazon Lex, Amazon Kendra, Amazon Personilize, Amazon Forecast and Amazon Comprehend"
+subtitle: "Amazon Lex, Amazon Kendra, Amazon Personalize, Amazon Forecast and Amazon Comprehend"
 date: "21 November, 2024"
 ---
 
-# AI / Machine Learning Services in AWS Part One
-> *In this article: Amazon Lex, Amazon Kendra, Amazon Personilize, Amazon Forecast and Amazon Comprehend*
+# AI / Machine Learning Services in AWS Part Two
+> *In this article: Amazon Lex, Amazon Kendra, Amazon Personalize, Amazon Forecast and Amazon Comprehend*
 
 <br />
-| Looking to do something with AI/ML in AWS with little to no machine learning experience, here we take a look at a few more services in AWS to help you get started with some quality of life tasks, interesting projects and general experimentation in the AI/ML space. |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+
+Looking to do something with AI/ML in AWS with little to no machine learning experience, here we take a look at a few more services in AWS to help you get started with some quality of life tasks, interesting projects and general experimentation in the AI/ML space.
+
 ![images/ai_vs_ml_vs_dl](/images/blog/aws_ai_services_two.png)
 
 <br />

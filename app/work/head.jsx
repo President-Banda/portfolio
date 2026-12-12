@@ -1,7 +1,7 @@
 export default function Head(){
     return(
         <>
-            <title>projects</title>
+            <title>Work</title>
             <link rel="icon" href="/favicon.ico" />
         </>
     );

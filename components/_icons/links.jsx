@@ -1,6 +1,14 @@
+import { MenuIcon } from './menu-icon'
 
 export function Links(props) {
-    return (
-      <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}><g fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5"><path d="M10.046 14c-1.506-1.512-1.37-4.1.303-5.779l4.848-4.866c1.673-1.68 4.25-1.816 5.757-.305c1.506 1.512 1.37 4.1-.303 5.78l-2.424 2.433"></path><path d="M13.954 10c1.506 1.512 1.37 4.1-.303 5.779l-2.424 2.433l-2.424 2.433c-1.673 1.68-4.25 1.816-5.757.305c-1.506-1.512-1.37-4.1.303-5.78l2.424-2.433"></path></g></svg>
-    )
-  }
+  return (
+    <MenuIcon {...props}>
+      <path d="m9.5 8.5 3-3a4 4 0 0 1 5.65 5.65l-2.9 2.9M14.5 15.5l-3 3a4 4 0 0 1-5.65-5.65l2.9-2.9m.65 4.65 5.2-5.2" />
+      <path
+        d="m4.25 3 1 2.25 2.25 1-2.25 1-1 2.25-1-2.25L1 6.25l2.25-1Zm15.5 11.5 1 2.25L23 17.75l-2.25 1-1 2.25-1-2.25-2.25-1 2.25-1Z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </MenuIcon>
+  )
+}

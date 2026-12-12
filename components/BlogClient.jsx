@@ -1,190 +1,125 @@
 'use client'
-import { useState, useMemo } from 'react'
+
+import Image from 'next/image'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import BlogMeta from './BlogMeta'
+import styles from '../app/blog/Blog.module.css'
 
-const categoryColors = {
-  'All':            'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200',
-  'AWS':            'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-  'ML & AI':        'bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-200',
-  'Infrastructure': 'bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200',
-  'Fundamentals':   'bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200',
+function StoryLink({ post, featured = false }) {
+  return (
+    <Link
+      href={`/blog/posts/${post.slug}`}
+      className={`group grid min-w-0 gap-4 rounded-2xl p-4 text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+        featured ? `${styles.feature} sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:items-center sm:p-6` : styles.story
+      }`}
+    >
+      <div className="flex min-w-0 flex-col items-start gap-2.5">
+        {featured && <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)]">Latest article</span>}
+        <BlogMeta post={post} />
+        <h3 className={`font-extrabold leading-tight font-display group-hover:text-[var(--accent)] ${featured ? 'text-2xl lg:text-3xl' : 'text-xl'}`}>
+          {post.title}
+        </h3>
+        {post.subtitle && <p className="text-sm leading-relaxed text-[var(--muted)]">{post.subtitle}</p>}
+        <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)]">
+          Read article <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5">→</span>
+        </span>
+      </div>
+      {featured && post.cover && (
+        <span className={`${styles.cover} aspect-[16/9] rounded-xl`}>
+          <Image
+            src={post.cover}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 31vw, (min-width: 480px) 38vw, 90vw"
+            className="object-contain p-1"
+          />
+        </span>
+      )}
+    </Link>
+  )
 }
 
-const cardVariants = {
-  hidden:  { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-  exit:    { opacity: 0, y: -12, transition: { duration: 0.2 } },
-}
-
-const BlogClient = ({ posts }) => {
-  const [query,       setQuery]       = useState('')
+export default function BlogClient({ posts }) {
+  const [query, setQuery] = useState('')
   const [activeCategory, setCategory] = useState('All')
+  const categories = ['All', ...new Set(posts.map(post => post.category))]
+  const term = query.trim().toLowerCase()
+  const filtered = posts.filter(post =>
+    (activeCategory === 'All' || post.category === activeCategory) &&
+    [post.title, post.subtitle, post.category].some(value => value.toLowerCase().includes(term))
+  )
+  const browsingAll = activeCategory === 'All' && !term
+  const latest = browsingAll ? filtered[0] : null
+  const stories = latest ? filtered.slice(1) : filtered
 
-  const allCategories = useMemo(() => {
-    const cats = new Set(['All'])
-    posts.forEach(p => { if (p.category) cats.add(p.category) })
-    return [...cats]
-  }, [posts])
-
-  const filtered = useMemo(() => {
-    const q = query.toLowerCase()
-    return posts.filter(p => {
-      const matchesQuery =
-        !q ||
-        p.title?.toLowerCase().includes(q) ||
-        p.subtitle?.toLowerCase().includes(q)
-      const matchesCat = activeCategory === 'All' || p.category === activeCategory
-      return matchesQuery && matchesCat
-    })
-  }, [posts, query, activeCategory])
+  function resetFilters() {
+    setQuery('')
+    setCategory('All')
+  }
 
   return (
-    <div>
-      {/* ── Search + filter bar ── */}
-      <div className="flex flex-col gap-4 mb-6">
-        {/* Search */}
-        <div className="relative">
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
-            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-          </svg>
+    <section aria-labelledby="articles-heading">
+      <div className="mb-4 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-3 sm:p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="articles-heading" className="text-xl font-extrabold font-display">Articles</h2>
+          <p role="status" className="text-xs font-semibold text-[var(--muted)]">
+            {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+          </p>
+        </div>
+        <div role="search" aria-label="Search blog" className="mt-3 flex items-center gap-2">
+          <label htmlFor="blog-search" className="sr-only">Search articles</label>
           <input
-            type="text"
+            id="blog-search"
+            type="search"
             value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Search articles..."
-            className="w-full pl-9 pr-9 py-3 text-sm font-[Dosis] rounded-xl border border-sakura-light
-                       bg-white dark:bg-dark-color dark:text-white
-                       focus:outline-none focus:border-red-700 transition-colors duration-200"
+            onChange={event => setQuery(event.target.value)}
+            placeholder="Search articles"
+            className="min-h-[2.75rem] w-full min-w-0 rounded-lg border border-[var(--line)] bg-[var(--paper)] px-3 text-base text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] sm:text-sm"
           />
           {query && (
-            <button onClick={() => setQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full
-                         bg-gray-200 dark:bg-gray-700 text-gray-500 hover:text-red-700
-                         flex items-center justify-center text-xs transition-colors">
-              ✕
+            <button type="button" onClick={() => setQuery('')} className="min-h-[2.75rem] shrink-0 px-2 text-sm font-bold text-[var(--accent)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
+              Clear search
             </button>
           )}
         </div>
-
-        {/* Category pills */}
-        <div className="flex flex-wrap gap-2">
-          {allCategories.map(cat => (
-            <motion.button
-              key={cat}
-              onClick={() => setCategory(cat)}
-              whileTap={{ scale: 0.92 }}
-              className={`text-xs font-[Dosis] font-semibold px-3 py-1.5 rounded-full transition-all duration-200
-                ${activeCategory === cat
-                  ? 'bg-red-700 text-white shadow-md ring-2 ring-red-300'
-                  : `${categoryColors[cat] ?? categoryColors['AWS']} hover:ring-1 hover:ring-red-400`
-                }`}
+        <div role="group" aria-label="Filter by topic" className="mt-3 flex flex-wrap gap-1.5">
+          {categories.map(category => (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={category === activeCategory}
+              onClick={() => setCategory(category)}
+              className={`min-h-[2.5rem] rounded-full border px-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                category === activeCategory
+                  ? 'border-transparent bg-red-800 text-white dark:bg-sakura dark:text-slate-900'
+                  : 'border-[var(--line)] text-[var(--ink)] hover:bg-[var(--wash)]'
+              }`}
             >
-              {cat}
-              <span className="ml-1.5 opacity-60 text-[10px]">
-                ({cat === 'All' ? posts.length : posts.filter(p => p.category === cat).length})
-              </span>
-            </motion.button>
+              {category}
+            </button>
           ))}
         </div>
       </div>
 
-      {/* ── Result count ── */}
-      <p className="text-xs text-gray-400 dark:text-gray-500 font-[Dosis] mb-5">
-        {filtered.length} article{filtered.length !== 1 ? 's' : ''}
-        {query && <span> matching &ldquo;{query}&rdquo;</span>}
-      </p>
+      {latest && <StoryLink post={latest} featured />}
 
-      {/* ── Empty state ── */}
-      {filtered.length === 0 && (
-        <motion.div
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          className="text-center py-16">
-          <span className="text-5xl block mb-4">🔍</span>
-          <p className="font-[Dosis] font-semibold text-gray-500 dark:text-gray-400 mb-2">
-            No articles match your search.
-          </p>
-          <button
-            onClick={() => { setQuery(''); setCategory('All') }}
-            className="text-sm text-red-700 font-[Dosis] font-semibold hover:underline">
-            Clear filters
-          </button>
-        </motion.div>
+      {stories.length > 0 && (
+        <ul className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${latest ? 'mt-4' : ''}`}>
+          {stories.map(post => (
+            <li key={post.slug} className="grid"><StoryLink post={post} /></li>
+          ))}
+        </ul>
       )}
 
-      {/* ── Article grid ── */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <AnimatePresence mode="popLayout">
-          {filtered.map((post, idx) => (
-            <motion.div
-              key={post.slug}
-              variants={cardVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              layout
-              transition={{ delay: idx * 0.05 }}
-              whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.18 } }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <Link href={`/blog/posts/${post.slug}`} className="group block h-full">
-                <div className="glassmorphic-container rounded-2xl border border-sakura-light
-                                group-hover:border-red-700 group-hover:shadow-xl
-                                transition-colors duration-300 p-5 h-full flex flex-col">
-
-                  {/* Top row: category + read time */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`text-xs font-[Dosis] font-semibold px-2.5 py-0.5 rounded-full
-                      ${categoryColors[post.category] ?? categoryColors['AWS']}`}>
-                      {post.category}
-                    </span>
-                    <span className="text-xs text-gray-400 font-[Dosis] flex items-center gap-1">
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      {post.readTime} min read
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="font-bold font-[Dosis] text-gray-900 dark:text-white text-base leading-snug
-                                 group-hover:text-red-700 transition-colors duration-200 mb-2">
-                    {post.title}
-                  </h3>
-
-                  {/* Subtitle */}
-                  {post.subtitle && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 font-[Dosis] line-clamp-2 flex-1 leading-relaxed">
-                      {post.subtitle}
-                    </p>
-                  )}
-
-                  {/* Bottom bar */}
-                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-sakura-light">
-                    <span className="text-xs text-gray-400 font-[Dosis]">{post.date}</span>
-                    <span className="flex items-center gap-1 text-xs text-red-700 font-[Dosis] font-semibold
-                                     group-hover:gap-2 transition-all duration-200">
-                      Read
-                      <svg className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-200"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
-
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-    </div>
+      {filtered.length === 0 && (
+        <div className="rounded-xl border border-dashed border-[var(--line)] bg-[var(--paper)] p-6 text-center">
+          <p className="font-bold text-[var(--ink)]">No articles match your search.</p>
+          <button type="button" onClick={resetFilters} className="mt-2 min-h-[2.5rem] text-sm font-bold text-[var(--accent)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
+            Clear filters
+          </button>
+        </div>
+      )}
+    </section>
   )
 }
-
-export default BlogClient

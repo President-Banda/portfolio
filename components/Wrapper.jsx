@@ -1,21 +1,11 @@
 'use client'
-import { usePathname } from 'next/navigation'
 
-const Wrapper = ({ children }) => {
-  const pathname = usePathname()
-  const isBlogPost = pathname.startsWith('/blog/posts/')
+import { MotionConfig } from 'framer-motion'
 
+export default function Wrapper({ children }) {
   return (
-    <div className={[
-      'grid grid-cols-4 gap-2 mx-2 mb-2',
-      'pb-20 md:pb-0',           // room for mobile bottom nav
-      isBlogPost
-        ? 'md:grid-cols-[3rem_1fr]'
-        : 'md:grid-cols-[8rem_1fr_1fr_1fr] md:grid-rows-10 md:overflow-hidden',
-    ].join(' ')}>
-      {children}
+    <div className="mx-3 mb-3 grid grid-cols-4 gap-2 pt-2 pb-[calc(4.75rem_+_env(safe-area-inset-bottom))] md:mx-4 md:grid-cols-[8.5rem_repeat(3,minmax(0,1fr))] md:overflow-x-clip md:py-3 md:[&:has(>[data-compact=true])]:grid-cols-[3rem_repeat(3,minmax(0,1fr))]">
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </div>
   )
 }
-
-export default Wrapper

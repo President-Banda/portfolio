@@ -1,0 +1,70 @@
+.banner {
+  --paper: #fff4f8;
+  --wash: #ffd9e4;
+  --ink: #94234f;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(108deg, var(--wash), var(--paper) 73%);
+}
+
+:global(.dark) .banner {
+  --paper: #211e36;
+  --wash: #472539;
+  --ink: #ff9dc5;
+}
+
+.banner::before,
+.banner::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.banner::before {
+  background: radial-gradient(circle, var(--ink) 1px, transparent 1.55px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(105deg, #000 4%, transparent 60%);
+  opacity: 0.25;
+}
+
+.banner::after {
+  background: repeating-conic-gradient(from -18deg at 19% 45%, transparent 0 10deg, var(--ink) 10deg 10.25deg, transparent 10.35deg 14deg);
+  mask-image: linear-gradient(112deg, transparent 16%, #000 52%, transparent 93%);
+  opacity: 0.21;
+}
+
+.portrait {
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink), transparent 64%);
+  transform: rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner::after {
+    animation: speedLines 720ms ease-out both;
+  }
+
+  .portrait {
+    animation: portraitIn 620ms cubic-bezier(0.18, 0.75, 0.32, 1) both;
+  }
+
+  .title {
+    animation: titleIn 550ms ease-out both;
+  }
+}
+
+@keyframes speedLines {
+  from { translate: -8% 0; opacity: 0; }
+  to { translate: 0 0; opacity: 0.21; }
+}
+
+@keyframes portraitIn {
+  from { transform: translateX(-0.45rem) rotate(-12deg) scale(0.92); }
+  to { transform: rotate(-4deg); }
+}
+
+@keyframes titleIn {
+  from { translate: -0.3rem 0.18rem; }
+  to { translate: 0 0; }
+}

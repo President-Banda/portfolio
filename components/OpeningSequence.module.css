@@ -1,0 +1,206 @@
+.opening {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .opening {
+    --duration: 3s;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    animation: finish var(--duration) step-end forwards;
+  }
+
+  :global(body:focus-within) .opening {
+    opacity: 0;
+  }
+
+  .upper,
+  .lower,
+  .left,
+  .right {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 48% 61%, #47304566, transparent 29%),
+      radial-gradient(ellipse at 62% 68%, #282033, #15121f 60%, #080911);
+    animation: part var(--duration) cubic-bezier(.2, .75, .32, 1) both;
+  }
+
+  .upper {
+    --recoil: 1px -2px;
+    --exit: 0 -52%;
+    clip-path: polygon(0 0, 100% 0, 100% 28.1%, 50% 50.1%, 0 28.1%);
+  }
+
+  .lower {
+    --recoil: -1px 2px;
+    --exit: 0 52%;
+    clip-path: polygon(0 71.9%, 50% 49.9%, 100% 71.9%, 100% 100%, 0 100%);
+  }
+
+  .left {
+    --recoil: -1px 2px;
+    --exit: -52% 0;
+    clip-path: polygon(0 28%, 50.1% 50%, 0 72%);
+  }
+
+  .right {
+    --recoil: 1px -2px;
+    --exit: 52% 0;
+    clip-path: polygon(100% 28%, 100% 72%, 49.9% 50%);
+  }
+
+  .tableau {
+    position: absolute;
+    font-size: min(clamp(.72px, .22vw, 1.8px), .17vh);
+    top: calc(50% + 58em);
+    left: 50%;
+  }
+
+  .sphere {
+    position: absolute;
+    inset: -62em auto auto -62em;
+    width: 124em;
+    height: 124em;
+  }
+
+  .sphere::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    /* Keep the point where the steel emerges fixed as the shell expands. */
+    transform-origin: calc(50% - 15em) calc(50% - 38em);
+    background:
+      radial-gradient(ellipse at 29% 19%, #f9dad9aa 0%, transparent 9%),
+      radial-gradient(ellipse at 69% 81%, #906a9a66, transparent 30%),
+      radial-gradient(circle at 32% 28%, #916c86 1%, #5a3c5d 21%, #302336 46%, #1b1826 67%, #61435b 88%, #c79794);
+    box-shadow: inset 1em 1em 2em #f5c6b8aa, inset -4em -3em 9em #a87caa64, 0 0 22em #b36d9a28;
+    animation: open-shell var(--duration) cubic-bezier(.43,.02,.42,1) both;
+    content: "";
+  }
+
+  .motes {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.25em;
+    height: 1.25em;
+    border-radius: 50%;
+    transform-origin: -15em -38em;
+    animation: disperse var(--duration) cubic-bezier(.43,.02,.42,1) both;
+  }
+
+  .socket {
+    position: absolute;
+    left: -25em;
+    top: -40em;
+    width: 20em;
+    height: 4em;
+    border-radius: 50%;
+    background: #fff4d9;
+    box-shadow: 0 0 5em 2em #f7c5a7, 0 0 15em 4em #e99a99;
+    transform: rotate(-32deg);
+    animation: release var(--duration) ease-in-out both;
+  }
+
+  .sword {
+    position: absolute;
+    /* The initial 28% crop places the blade just past the crossguard
+       at the socket. Its edge stays there as the hilt travels outward. */
+    left: -90.5em;
+    top: -92.3em;
+    width: 300em;
+    height: 78em;
+    transform-origin: 22% 50%;
+    background: url('/images/opening-longsword.webp') center / contain no-repeat;
+    animation: unsheathe var(--duration) cubic-bezier(.43,.02,.42,1) both;
+  }
+
+  .stroke,
+  .stroke i {
+    position: absolute;
+    inset: 0;
+  }
+
+  .downstroke {
+    animation: first-cut var(--duration) linear both;
+  }
+
+  .backstroke {
+    animation: return-cut var(--duration) linear both;
+  }
+
+  .downstroke i {
+    transform: scaleY(-1);
+  }
+
+  .stroke i {
+    clip-path: polygon(0 72%, 36% 55%, 95% 29.7%, 100% 28%, 69% 42.8%, 23% 63%);
+    background: linear-gradient(155deg, #ed869d 12%, #fff3d4 40%, #fffaf0 66%, #eca8b9 90%);
+  }
+}
+
+@keyframes open-shell {
+  0%, 9% { transform: scale(1); opacity: 1; }
+  32% { transform: scale(1.17); opacity: .72; }
+  53%, 100% { transform: scale(1.47); opacity: 0; }
+}
+
+@keyframes disperse {
+  0%, 9% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: .86; }
+  53% {
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--twist)) scale(var(--spread));
+    opacity: .95;
+  }
+  74%, 100% {
+    transform: translate(calc(var(--drift-x) * 1.7), calc(var(--drift-y) * 1.7))
+      rotate(calc(var(--twist) * 1.45)) scale(calc(var(--spread) * 1.35));
+    opacity: 0;
+  }
+}
+
+@keyframes release {
+  0%, 10% { opacity: .45; }
+  48% { opacity: .88; }
+  54% { opacity: 1; }
+  64%, 100% { opacity: 0; }
+}
+
+@keyframes unsheathe {
+  0%, 9% { transform: translate(0, 0) rotate(58deg); clip-path: inset(0 72% 0 0); }
+  53% { transform: translate(-114.5em, -183.2em) rotate(58deg); clip-path: inset(0); }
+  59% { transform: translate(-131em, -209em) rotate(58deg); }
+  66% { transform: translate(-112em, -172em) rotate(-22deg); }
+  70% { transform: translate(12vw, 3vh) rotate(28deg); }
+  78% { transform: translate(15vw, -16vh) rotate(-48deg); opacity: 1; }
+  82% { transform: translate(-4vw, -4vh) rotate(151deg); opacity: 1; }
+  88%, 100% { transform: translate(-75vw, 21vh) rotate(162deg); clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes first-cut {
+  0%, 66% { clip-path: inset(0 100% 0 0); opacity: 0; }
+  67% { opacity: 1; }
+  70%, 72% { clip-path: inset(0); opacity: 1; }
+  78%, 100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes return-cut {
+  0%, 78% { clip-path: inset(0 0 0 100%); opacity: 0; }
+  79% { opacity: 1; }
+  82%, 84% { clip-path: inset(0); opacity: 1; }
+  91%, 100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes part {
+  0%, 69% { translate: 0 0; }
+  72%, 81% { translate: var(--recoil); }
+  100% { translate: var(--exit); }
+}
+
+@keyframes finish {
+  to { visibility: hidden; }
+}
